@@ -8,6 +8,26 @@ from build import build, transform
 
 
 class Regression(unittest.TestCase):
+    def test_player_skin_buffers(self):
+        from release import PROPS, Upstream, package
+        source = Upstream()
+        skin = "shaders/program/Gbuffers/EntitiesTranslucent.frag"
+        with TemporaryDirectory() as folder:
+            with ZipFile(package(source, Path(folder), "Horizon")) as pack:
+                shader = pack.read(skin)
+                self.assertIn(b"DRAWBUFFERS:4763", shader)
+                self.assertIn(b"skinAlbedo = vec4(0.0)", shader)
+                self.assertIn(b"skinAlbedo = vec4(albedo.rgb, 1.0)", shader)
+                self.assertIn(b"EncodeNormal(normalize(flatNormal))", shader)
+                props = pack.read(PROPS)
+                for rule in (b"colortex6 = SRC_ALPHA ONE_MINUS_SRC_ALPHA ONE ONE_MINUS_SRC_ALPHA",
+                             b"colortex3 = SRC_ALPHA ONE_MINUS_SRC_ALPHA ZERO ONE_MINUS_SRC_ALPHA",
+                             b"colortex7 = ONE ZERO ZERO SRC_ALPHA"):
+                    self.assertIn(b"blend.gbuffers_entities_translucent." + rule, props)
+            with ZipFile(package(source, Path(folder), "Iris")) as pack:
+                self.assertEqual(pack.read(skin), source.read(skin))
+                self.assertNotIn(b"blend.gbuffers_entities_translucent.colortex6", pack.read(PROPS))
+
     def test_hand_history_is_horizon_only(self):
         from release import Upstream, package
         name = "shaders/program/Post/Temporal.frag"

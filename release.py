@@ -7,7 +7,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from build import FOG
 
-VERSION = "0.1.4"
+VERSION = "0.1.5"
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "storybook"
 TERRAIN = "shaders/program/Gbuffers/Terrain.vert"
@@ -41,6 +41,15 @@ def properties(data, horizon):
     if "RAYTRACE_REFINEMENT \\\n\n" in text:
         raise ValueError("Broken reflection menu")
     if horizon:
+        # Skin normals and colour replace the surface underneath only on player pixels.
+        rule = "blend.gbuffers_entities_translucent.colortex7 = SRC_ALPHA ONE_MINUS_SRC_ALPHA ZERO ONE"
+        if text.count(rule) != 1:
+            raise ValueError("Unexpected translucent entity blend settings")
+        text = text.replace(rule, (
+            "blend.gbuffers_entities_translucent.colortex7 = ONE ZERO ZERO SRC_ALPHA\n"
+            "blend.gbuffers_entities_translucent.colortex6 = SRC_ALPHA ONE_MINUS_SRC_ALPHA ONE ONE_MINUS_SRC_ALPHA\n"
+            "blend.gbuffers_entities_translucent.colortex3 = SRC_ALPHA ONE_MINUS_SRC_ALPHA ZERO ONE_MINUS_SRC_ALPHA"
+        ))
         text = text.replace(" TESSELLATION_SHADERS", "")
         text = re.sub(r"^iext\.tessellation\.gbuffers_terrain.*\n", "", text, flags=re.M)
     default = next(line for line in text.splitlines() if line.startswith("profile.Default "))
@@ -79,6 +88,8 @@ def package(src, folder, platform):
         for name in LIGHTING:
             overrides[name] = horizon_lighting(src.read(name))
         overrides["shaders/program/Post/Temporal.frag"] = (SOURCE / "Temporal.frag").read_bytes()
+        overrides["shaders/program/Gbuffers/EntitiesTranslucent.frag"] = (
+            SOURCE / "EntitiesTranslucent.frag").read_bytes()
         overrides[TERRAIN] = (SOURCE / "Terrain.vert").read_bytes()
     entries = [n for n in src.namelist() if not (horizon and n in TESS)]
     notice = f"""Minecraft Horizon Robbie Derivative {VERSION} for {platform}
@@ -90,6 +101,7 @@ Rising water parallax rays skip noise samples above the maximum wave height.
 The Horizon variant also bypasses terrain tessellation and sets fallback snow outputs.
 It clears false parallax shadows on entities, block entities and held items.
 Horizon also rejects stale hand history at moving item edges with default TAA.
+Horizon writes third-person player skin colours and normals before deferred lighting.
 GPL version 3. See license.txt. No warranty. Retain the included third-party notices,
 including shaders/lib/Upscale/NIS_NOTICE.txt and shaders/lib/Post/ACES.glsl.
 Editable shader sources are inside shaders/. Build scripts and source changes at
