@@ -1,4 +1,4 @@
-// Horizon Atmosphere | modified 2026-12-27 | Horizon terrain without tessellation
+// Minecraft Horizon Robbie Derivative | modified 2026-12-27 | Horizon terrain without tessellation
 
 uniform sampler2D noisetex;
 

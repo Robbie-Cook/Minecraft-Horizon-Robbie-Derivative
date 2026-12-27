@@ -1,4 +1,4 @@
-"""Horizon Atmosphere. GPL-3.0-only. Changes dated 2026-12-27."""
+"""Minecraft Horizon Robbie Derivative. GPL-3.0-only. Changes dated 2026-12-27."""
 import argparse
 from hashlib import sha256
 from pathlib import Path
@@ -38,7 +38,7 @@ def transform(data):
             if ((noise + 0.1875) * falloff < 0.3749) return 0.0;
             if (noise * falloff > 0.45844) return 9.0;
         }""")
-    return ("// Horizon Atmosphere | modified 2026-12-27 | GPL-3.0-only\n" + s).encode()
+    return ("// Minecraft Horizon Robbie Derivative | modified 2026-12-27 | GPL-3.0-only\n" + s).encode()
 
 
 def build(source, output, target="horizon"):
@@ -91,7 +91,7 @@ if __name__ == "__main__":
     parser.add_argument("--target", choices=("horizon", "java"), default="horizon",
                         help="java requires the official 26.5 archive for Iris")
     args = parser.parse_args()
-    default = "Horizon-Atmosphere-Iris.zip" if args.target == "java" else "Horizon-Atmosphere.zip"
+    default = "Minecraft-Horizon-Robbie-Derivative-Iris.zip" if args.target == "java" else "Minecraft-Horizon-Robbie-Derivative.zip"
     output = args.output or Path(default)
     try:
         build(args.source, output, args.target)

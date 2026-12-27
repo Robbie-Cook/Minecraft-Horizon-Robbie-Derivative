@@ -1,4 +1,4 @@
-// Horizon Atmosphere | modified 2026-12-27 | Reuse accepted reflection hit
+// Minecraft Horizon Robbie Derivative | modified 2026-12-27 | Reuse accepted reflection hit
 
 #include "/lib/Surface/BRDF.glsl"
 

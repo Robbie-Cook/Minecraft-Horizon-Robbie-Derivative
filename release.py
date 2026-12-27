@@ -7,7 +7,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from build import FOG
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "storybook"
 TERRAIN = "shaders/program/Gbuffers/Terrain.vert"
@@ -15,7 +15,7 @@ PROPS = "shaders/shaders.properties"
 SETTINGS = "shaders/Settings.glsl"
 TESS = {f"shaders/world0/gbuffers_terrain{s}.{ext}"
         for s in ("", "_solid", "_cutout") for ext in ("tcs", "tes")}
-HEADER = "Horizon Atmosphere | modified 2026-12-27 | Storybook defaults"
+HEADER = "Minecraft Horizon Robbie Derivative | modified 2026-12-27 | Storybook defaults"
 PROFILE = ("NORMAL_MAP SPECULAR_MAP POROSITY PARALLAX PARALLAX_SHADOW "
            "TEXTURE_RESOLUTION=128 PARALLAX_SAMPLES=50 PARALLAX_DEPTH=0.25 "
            "SUBSERFACE_SCATTERING_STRENTGH=1.5 REFLECTION_FILTER RAIN_SPLASH_EFFECT "
@@ -51,7 +51,7 @@ def properties(data, horizon):
 
 def package(src, folder, platform):
     horizon = platform == "Horizon"
-    target = folder / f"Horizon-Atmosphere-{VERSION}-{platform}.zip"
+    target = folder / f"Minecraft-Horizon-Robbie-Derivative-{VERSION}-{platform}.zip"
     overrides = {
         FOG: (SOURCE / "VolumetricFog.glsl").read_bytes(),
         "shaders/lib/Surface/Parallax.glsl": (SOURCE / "Parallax.glsl").read_bytes(),
@@ -63,7 +63,7 @@ def package(src, folder, platform):
     if horizon:
         overrides[TERRAIN] = (SOURCE / "Terrain.vert").read_bytes()
     entries = [n for n in src.namelist() if not (horizon and n in TESS)]
-    notice = f"""Horizon Atmosphere {VERSION} for {platform}
+    notice = f"""Minecraft Horizon Robbie Derivative {VERSION} for {platform}
 Independent modification of Derivative Shader 26.5 by Skeeder461 and contributors.
 Upstream https://www.curseforge.com/minecraft/shaders/derivative-remastered/files/10283166
 Modified 2026-12-27. Storybook fog, early exits, preset and material defaults.
@@ -72,7 +72,7 @@ The Horizon variant also bypasses terrain tessellation and sets fallback snow ou
 GPL version 3. See license.txt. No warranty. Retain the included third-party notices,
 including shaders/lib/Upscale/NIS_NOTICE.txt and shaders/lib/Post/ACES.glsl.
 Editable shader sources are inside shaders/. Build scripts and source changes at
-https://github.com/Robbie-Cook/Horizon-Atmosphere/tree/v{VERSION}
+https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/tree/v{VERSION}
 """
     with ZipFile(target, "x") as dst:
         for name in entries + ["ATMOSPHERE.txt"]:

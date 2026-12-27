@@ -1,4 +1,4 @@
-// Horizon Atmosphere | modified 2026-12-27 | Parallax shadow early exit
+// Minecraft Horizon Robbie Derivative | modified 2026-12-27 | Parallax shadow early exit
 
 // uniform ivec2 atlasSize;
 /*

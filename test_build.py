@@ -1,4 +1,4 @@
-"""CPU invariants for Horizon Atmosphere. Run with python test_build.py."""
+"""CPU invariants for Minecraft Horizon Robbie Derivative. Run with python test_build.py."""
 import unittest
 from itertools import product
 from pathlib import Path

@@ -1,8 +1,8 @@
-# Horizon Atmosphere
+# Minecraft Horizon Robbie Derivative
 
-[![Morning sunlight reflected in rippling water](media/preview.gif)](https://raw.githubusercontent.com/Robbie-Cook/Horizon-Atmosphere/main/media/horizon-atmosphere.mp4)
+[![Morning sunlight reflected in rippling water](media/preview.gif)](https://raw.githubusercontent.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/main/media/horizon-atmosphere.mp4)
 
-**[Watch the 18-second demo](https://raw.githubusercontent.com/Robbie-Cook/Horizon-Atmosphere/main/media/horizon-atmosphere.mp4)** · [MP4 in this repo](media/horizon-atmosphere.mp4) · [AI installation guide](AGENTS.md)
+**[Watch the 18-second demo](https://raw.githubusercontent.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/main/media/horizon-atmosphere.mp4)** · [MP4 in this repo](media/horizon-atmosphere.mp4) · [AI installation guide](AGENTS.md)
 
 Filmed in Horizon at 1080p with vanilla textures using the Storybook development build. This fixed-clock video shows the look of the pack. It is not an FPS benchmark or an Iris capture.
 
@@ -12,8 +12,8 @@ A standalone shader fork of [Derivative 26.5 by Skeeder461 and contributors](htt
 
 | Your game | Ready-to-install shader | Status |
 | --- | --- | --- |
-| Horizon Rust | [Download Horizon ZIP](https://github.com/Robbie-Cook/Horizon-Atmosphere/releases/download/v0.1.1/Horizon-Atmosphere-0.1.1-Horizon.zip) | Native terrain path |
-| Minecraft Java Edition with [Iris](https://www.irisshaders.dev/download/) | [Download Iris ZIP](https://github.com/Robbie-Cook/Horizon-Atmosphere/releases/download/v0.1.1/Horizon-Atmosphere-0.1.1-Iris.zip) | Java archive verified, in-game test pending |
+| Horizon Rust | [Download Horizon ZIP](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.1/Horizon-Atmosphere-0.1.1-Horizon.zip) | Native terrain path |
+| Minecraft Java Edition with [Iris](https://www.irisshaders.dev/download/) | [Download Iris ZIP](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.1/Horizon-Atmosphere-0.1.1-Iris.zip) | Java archive verified, in-game test pending |
 
 Each ZIP is complete. No Python, separate Derivative download or additional preset file is required. Use the shader ZIP for your platform. GitHub's automatic source archives are for development.
 
@@ -23,11 +23,11 @@ Each ZIP is complete. No Python, separate Derivative download or additional pres
 
 Storybook targets 128× materials. For other resource packs, match the texture resolution option to your pack when using parallax. The same preset can look different across renderers and resource packs. Bedrock and OptiFine are unsupported.
 
-[Release notes](https://github.com/Robbie-Cook/Horizon-Atmosphere/releases/tag/v0.1.1) · [SHA-256 checksums](https://github.com/Robbie-Cook/Horizon-Atmosphere/releases/download/v0.1.1/SHA256SUMS.txt) · [AI installer guide](AGENTS.md)
+[Release notes](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/tag/v0.1.1) · [SHA-256 checksums](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.1/SHA256SUMS.txt) · [AI installer guide](AGENTS.md)
 
 ## Install with an AI assistant
 
-> Install Horizon Atmosphere from https://github.com/Robbie-Cook/Horizon-Atmosphere following AGENTS.md. Use the standalone release for my launcher and instance. Preserve existing packs and settings. Ask if the target is ambiguous. Leave activation to me unless I request it. Report what you verified and how to roll back.
+> Install Minecraft Horizon Robbie Derivative from https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative following AGENTS.md. Use the standalone release for my launcher and instance. Preserve existing packs and settings. Ask if the target is ambiguous. Leave activation to me unless I request it. Report what you verified and how to roll back.
 
 ## Inside the fork
 
@@ -51,7 +51,7 @@ The earlier build.py workflow remains available for users who want the conservat
 
 ~~~sh
 python build.py --target java "4lDerivative_26.5.zip" patched.zip
-java CheckIris.java "4lDerivative_26.5.zip" dist/Horizon-Atmosphere-0.1.1-Iris.zip
+java CheckIris.java "4lDerivative_26.5.zip" dist/Minecraft-Horizon-Robbie-Derivative-0.1.2-Iris.zip
 ~~~
 
 The optional Java check requires JDK 17+ and compares the original 26.5 ZIP to the Iris release. It checks archive structure, changed files and shader entry points. It does not launch Minecraft.
@@ -62,7 +62,7 @@ The optional OpenGL 4.3 harness compares High fog density and sunlight against a
 
 ~~~sh
 python -m pip install moderngl numpy Pillow
-python gpu_test.py reference.zip dist/Horizon-Atmosphere-0.1.1-Horizon.zip
+python gpu_test.py reference.zip dist/Minecraft-Horizon-Robbie-Derivative-0.1.2-Horizon.zip
 ~~~
 
 In the original RTX 5080 experiment, the single-level 60-height case went from 0.0208 to 0.0190 ms. Its mipmapped counterpart went from 0.0210 to 0.0222 ms. These synthetic timings do not establish a full-frame speedup. The release fog matched the earlier optimized Storybook build across 10,485,760 synthetic fragment comparisons.

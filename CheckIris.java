@@ -26,7 +26,9 @@ class CheckIris {
             if (standalone) {
                 edits.add("shaders/shaders.properties");
                 edits.add("shaders/Settings.glsl");
-                if (Files.readString(fs.getPath("/ATMOSPHERE.txt")).startsWith("Horizon Atmosphere 0.1.1 for Iris")) {
+                String notice = Files.readString(fs.getPath("/ATMOSPHERE.txt"));
+                if (notice.startsWith("Horizon Atmosphere 0.1.1 for Iris") ||
+                    notice.startsWith("Minecraft Horizon Robbie Derivative ")) {
                     edits.add("shaders/lib/Surface/Parallax.glsl");
                     edits.add("shaders/lib/Surface/ScreenSpaceReflections.glsl");
                 }

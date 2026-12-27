@@ -1,11 +1,11 @@
-# Installing Horizon Atmosphere 0.1.1
+# Installing Minecraft Horizon Robbie Derivative 0.1.1
 
 Use these instructions when installation is requested. Read local instructions for the target game first. Keep private files, game paths, logs, credentials and settings off public services.
 
 ## Choose the release
 
 1. Identify the intended launcher, instance and shaderpacks directory. Ask if multiple targets are plausible. Respect local locks, backups and staging requirements. Leave running clients and worlds open unless closing them was authorized.
-2. For Horizon Rust use [the Horizon ZIP](https://github.com/Robbie-Cook/Horizon-Atmosphere/releases/download/v0.1.1/Horizon-Atmosphere-0.1.1-Horizon.zip). For Minecraft Java Edition with Iris use [the Iris ZIP](https://github.com/Robbie-Cook/Horizon-Atmosphere/releases/download/v0.1.1/Horizon-Atmosphere-0.1.1-Iris.zip). Confirm the target has compatible Iris support. If missing, link [the official Iris installer](https://www.irisshaders.dev/download/) and explain the prerequisite. Do not substitute another edition.
+2. For Horizon Rust use [the Horizon ZIP](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.1/Horizon-Atmosphere-0.1.1-Horizon.zip). For Minecraft Java Edition with Iris use [the Iris ZIP](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.1/Horizon-Atmosphere-0.1.1-Iris.zip). Confirm the target has compatible Iris support. If missing, link [the official Iris installer](https://www.irisshaders.dev/download/) and explain the prerequisite. Do not substitute another edition.
 3. Download the matching file to fresh staging. The shader ZIP is complete. Leave it zipped. The GitHub source archive, Python builder, original Derivative ZIP and old preset files are unnecessary for release installs.
 
 ## Verify and install
