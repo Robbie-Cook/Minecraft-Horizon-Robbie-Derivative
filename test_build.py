@@ -8,6 +8,19 @@ from build import build, transform
 
 
 class Regression(unittest.TestCase):
+    def test_horizon_lighting(self):
+        from release import LIGHTING, Upstream, horizon_lighting
+        for name in LIGHTING:
+            with self.subTest(name=name):
+                source = Upstream().read(name)
+                fixed = horizon_lighting(source)
+                self.assertIn(b"out vec4 colortex7Out;", fixed)
+                self.assertEqual(fixed.count(b"colortex7Out.a = 0.0;"), 1)
+                self.assertIn(b"colortex7Out.xy =", fixed)
+                self.assertIn(b"colortex7Out.z =", fixed)
+                with self.assertRaises(ValueError):
+                    horizon_lighting(fixed)
+
     def test_parallax_shadow_bound(self):
         # Equality can still cast a shadow. Only stop strictly above 1.
         for start, step, heights in product(

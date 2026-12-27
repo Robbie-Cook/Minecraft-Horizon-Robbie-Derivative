@@ -7,7 +7,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from build import FOG
 
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "storybook"
 TERRAIN = "shaders/program/Gbuffers/Terrain.vert"
@@ -49,6 +49,20 @@ def properties(data, horizon):
     return ("# " + HEADER + "\n" + profile + "\n" + text).encode()
 
 
+LIGHTING = tuple(f"shaders/program/Gbuffers/{name}.frag"
+                 for name in ("Block", "Entities", "Hand"))
+
+
+def horizon_lighting(data):
+    # Deferred lighting reads alpha as parallax occlusion even on non-parallax surfaces.
+    declaration = b"out vec3 colortex7Out;"
+    write = b"colortex7Out.xy ="
+    if data.count(declaration) != 1 or data.count(write) != 1:
+        raise ValueError("Unexpected Horizon lightmap output")
+    return data.replace(declaration, b"out vec4 colortex7Out;").replace(
+        write, b"colortex7Out.a = 0.0; // No parallax self-shadow.\n    " + write)
+
+
 def package(src, folder, platform):
     horizon = platform == "Horizon"
     target = folder / f"Minecraft-Horizon-Robbie-Derivative-{VERSION}-{platform}.zip"
@@ -62,6 +76,8 @@ def package(src, folder, platform):
         PROPS: properties(src.read(PROPS), horizon),
     }
     if horizon:
+        for name in LIGHTING:
+            overrides[name] = horizon_lighting(src.read(name))
         overrides[TERRAIN] = (SOURCE / "Terrain.vert").read_bytes()
     entries = [n for n in src.namelist() if not (horizon and n in TESS)]
     notice = f"""Minecraft Horizon Robbie Derivative {VERSION} for {platform}
@@ -71,6 +87,7 @@ Modified 2026-12-27. Storybook fog, early exits, preset and material defaults.
 Includes parallax shadow early exit and reflection hit reuse.
 Rising water parallax rays skip noise samples above the maximum wave height.
 The Horizon variant also bypasses terrain tessellation and sets fallback snow outputs.
+It clears false parallax shadows on entities, block entities and held items.
 GPL version 3. See license.txt. No warranty. Retain the included third-party notices,
 including shaders/lib/Upscale/NIS_NOTICE.txt and shaders/lib/Post/ACES.glsl.
 Editable shader sources are inside shaders/. Build scripts and source changes at
