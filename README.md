@@ -1,5 +1,11 @@
 # Horizon Atmosphere
 
+[![Morning sunlight reflected in rippling water](media/preview.gif)](https://raw.githubusercontent.com/Robbie-Cook/Horizon-Atmosphere/main/media/horizon-atmosphere.mp4)
+
+**[Watch the 18-second demo](https://raw.githubusercontent.com/Robbie-Cook/Horizon-Atmosphere/main/media/horizon-atmosphere.mp4)** · [MP4 in this repo](media/horizon-atmosphere.mp4) · [AI installation guide](AGENTS.md)
+
+Filmed in Horizon at 1080p with vanilla textures using the Storybook development build. This fixed-clock video shows the look of the pack. It is not an FPS benchmark or an Iris capture.
+
 A standalone shader fork of [Derivative 26.5 by Skeeder461 and contributors](https://www.curseforge.com/minecraft/shaders/derivative-remastered/files/10283166). The Storybook preset combines low-lying mist and soft distance haze with the original water rendering.
 
 ## Download 0.1.0
@@ -18,12 +24,6 @@ Each ZIP is complete. No Python, separate Derivative download or additional pres
 Storybook targets 128× materials. For other resource packs, match the texture resolution option to your pack when using parallax. The same preset can look different across renderers and resource packs. Bedrock and OptiFine are unsupported.
 
 [Release notes](https://github.com/Robbie-Cook/Horizon-Atmosphere/releases/tag/v0.1.0) · [SHA-256 checksums](https://github.com/Robbie-Cook/Horizon-Atmosphere/releases/download/v0.1.0/SHA256SUMS.txt) · [AI installer guide](AGENTS.md)
-
-[![Morning sunlight reflected in rippling water](media/preview.gif)](https://raw.githubusercontent.com/Robbie-Cook/Horizon-Atmosphere/main/media/horizon-atmosphere.mp4)
-
-**[Watch the 18-second demo](https://raw.githubusercontent.com/Robbie-Cook/Horizon-Atmosphere/main/media/horizon-atmosphere.mp4)** · [MP4 in this repo](media/horizon-atmosphere.mp4) · [AI installation guide](AGENTS.md)
-
-Filmed in Horizon at 1080p with vanilla textures using the Storybook development build. This fixed-clock video shows the look of the pack. It is not an FPS benchmark or an Iris capture.
 
 ## Install with an AI assistant
 
