@@ -8,12 +8,12 @@ Filmed in Horizon at 1080p with vanilla textures using the Storybook development
 
 A standalone shader fork of [Derivative 26.5 by Skeeder461 and contributors](https://www.curseforge.com/minecraft/shaders/derivative-remastered/files/10283166). The Storybook preset combines low-lying mist and soft distance haze with the original water rendering.
 
-## Download 0.1.3
+## Download 0.1.4
 
 | Your game | Ready-to-install shader | Status |
 | --- | --- | --- |
-| Horizon Rust | [Download Horizon ZIP](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.3/Minecraft-Horizon-Robbie-Derivative-0.1.3-Horizon.zip) | Native terrain path |
-| Minecraft Java Edition with [Iris](https://www.irisshaders.dev/download/) | [Download Iris ZIP](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.3/Minecraft-Horizon-Robbie-Derivative-0.1.3-Iris.zip) | Java archive verified, in-game test pending |
+| Horizon Rust | [Download Horizon ZIP](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.4/Minecraft-Horizon-Robbie-Derivative-0.1.4-Horizon.zip) | Native terrain path |
+| Minecraft Java Edition with [Iris](https://www.irisshaders.dev/download/) | [Download Iris ZIP](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.4/Minecraft-Horizon-Robbie-Derivative-0.1.4-Iris.zip) | Java archive verified, in-game test pending |
 
 Each ZIP is complete. No Python, separate Derivative download or additional preset file is required. Use the shader ZIP for your platform. GitHub's automatic source archives are for development.
 
@@ -23,7 +23,7 @@ Each ZIP is complete. No Python, separate Derivative download or additional pres
 
 Storybook targets 128× materials. For other resource packs, match the texture resolution option to your pack when using parallax. The same preset can look different across renderers and resource packs. Bedrock and OptiFine are unsupported.
 
-[Release notes](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/tag/v0.1.3) · [SHA-256 checksums](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.3/SHA256SUMS.txt) · [AI installer guide](AGENTS.md)
+[Release notes](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/tag/v0.1.4) · [SHA-256 checksums](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.4/SHA256SUMS.txt) · [AI installer guide](AGENTS.md)
 
 ## Install with an AI assistant
 
@@ -31,7 +31,8 @@ Storybook targets 128× materials. For other resource packs, match the texture r
 
 ## Inside the fork
 
-* The Horizon build restores sunlight on mobs, chests and held items by clearing the parallax shadow value for those surfaces. The Iris shaders are unchanged from v0.1.2.
+* Horizon [filters old frames at held-item edges](storybook/Temporal.frag) to reduce dark outlines as items move. Default temporal anti-aliasing stays enabled. Horizon still lowers both hands while rowing.
+* The Horizon build restores sunlight on mobs, chests and held items by clearing the parallax shadow value for those surfaces. The Iris shaders are unchanged from v0.1.3.
 
 * [Water parallax](storybook/Water.frag) skips noise reads once a rising ray is above the tallest possible wave. Each position update still runs in the original order.
 * Both editions stop [parallax shadow sampling](storybook/Parallax.glsl) above the maximum texture height. [Screen-space reflections](storybook/ScreenSpaceReflections.glsl) reuse the accepted hit for the first refinement step. The sample counts and quality settings stay the same.
@@ -54,7 +55,7 @@ The earlier build.py workflow remains available for users who want the conservat
 
 ~~~sh
 python build.py --target java "4lDerivative_26.5.zip" patched.zip
-java CheckIris.java "4lDerivative_26.5.zip" dist/Minecraft-Horizon-Robbie-Derivative-0.1.3-Iris.zip
+java CheckIris.java "4lDerivative_26.5.zip" dist/Minecraft-Horizon-Robbie-Derivative-0.1.4-Iris.zip
 ~~~
 
 The optional Java check requires JDK 17+ and compares the original 26.5 ZIP to the Iris release. It checks archive structure, changed files and shader entry points. It does not launch Minecraft.
@@ -65,7 +66,7 @@ The optional OpenGL 4.3 harness compares High fog density and sunlight against a
 
 ~~~sh
 python -m pip install moderngl numpy Pillow
-python gpu_test.py reference.zip dist/Minecraft-Horizon-Robbie-Derivative-0.1.3-Horizon.zip
+python gpu_test.py reference.zip dist/Minecraft-Horizon-Robbie-Derivative-0.1.4-Horizon.zip
 ~~~
 
 In the original RTX 5080 experiment, the single-level 60-height case went from 0.0208 to 0.0190 ms. Its mipmapped counterpart went from 0.0210 to 0.0222 ms. These synthetic timings do not establish a full-frame speedup. The release fog matched the earlier optimized Storybook build across 10,485,760 synthetic fragment comparisons.

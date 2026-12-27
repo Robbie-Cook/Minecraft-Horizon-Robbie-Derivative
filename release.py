@@ -7,7 +7,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from build import FOG
 
-VERSION = "0.1.3"
+VERSION = "0.1.4"
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "storybook"
 TERRAIN = "shaders/program/Gbuffers/Terrain.vert"
@@ -78,6 +78,7 @@ def package(src, folder, platform):
     if horizon:
         for name in LIGHTING:
             overrides[name] = horizon_lighting(src.read(name))
+        overrides["shaders/program/Post/Temporal.frag"] = (SOURCE / "Temporal.frag").read_bytes()
         overrides[TERRAIN] = (SOURCE / "Terrain.vert").read_bytes()
     entries = [n for n in src.namelist() if not (horizon and n in TESS)]
     notice = f"""Minecraft Horizon Robbie Derivative {VERSION} for {platform}
@@ -88,6 +89,7 @@ Includes parallax shadow early exit and reflection hit reuse.
 Rising water parallax rays skip noise samples above the maximum wave height.
 The Horizon variant also bypasses terrain tessellation and sets fallback snow outputs.
 It clears false parallax shadows on entities, block entities and held items.
+Horizon also rejects stale hand history at moving item edges with default TAA.
 GPL version 3. See license.txt. No warranty. Retain the included third-party notices,
 including shaders/lib/Upscale/NIS_NOTICE.txt and shaders/lib/Post/ACES.glsl.
 Editable shader sources are inside shaders/. Build scripts and source changes at

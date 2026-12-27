@@ -8,6 +8,20 @@ from build import build, transform
 
 
 class Regression(unittest.TestCase):
+    def test_hand_history_is_horizon_only(self):
+        from release import Upstream, package
+        name = "shaders/program/Post/Temporal.frag"
+        source = Upstream()
+        with TemporaryDirectory() as folder:
+            with ZipFile(package(source, Path(folder), "Horizon")) as pack:
+                shader = pack.read(name)
+                self.assertIn(b"history.a < -0.001", shader)
+                self.assertIn(b"handPixel ? -1.0 : 0.0", shader)
+                self.assertIn(b"temporalData.a = exposure", shader)
+                self.assertIn(b"temporalData.a = centerDepthSmooth", shader)
+            with ZipFile(package(source, Path(folder), "Iris")) as pack:
+                self.assertEqual(pack.read(name), source.read(name))
+
     def test_horizon_lighting(self):
         from release import LIGHTING, Upstream, horizon_lighting
         for name in LIGHTING:
