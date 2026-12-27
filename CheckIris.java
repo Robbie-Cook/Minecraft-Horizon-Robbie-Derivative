@@ -32,6 +32,9 @@ class CheckIris {
                     edits.add("shaders/lib/Surface/Parallax.glsl");
                     edits.add("shaders/lib/Surface/ScreenSpaceReflections.glsl");
                 }
+                if (notice.startsWith("Minecraft Horizon Robbie Derivative ")) {
+                    edits.add("shaders/program/Gbuffers/Water.frag");
+                }
                 String props = Files.readString(fs.getPath("/shaders/shaders.properties"));
                 if (!props.contains("profile.Storybook = ") || !props.contains("TESSELLATION_SHADERS"))
                     throw new Exception("Missing Storybook or Java terrain support");

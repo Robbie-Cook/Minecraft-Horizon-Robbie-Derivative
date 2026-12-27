@@ -39,6 +39,29 @@ class Regression(unittest.TestCase):
             ref, reads = refine(False)
             self.assertEqual(refine(True), (ref, max(0, reads - 1)))
 
+    def test_water_height_bound(self):
+        # Keep every position update, including when no further hit is possible.
+        def march(direction, heights, skip):
+            z, samples = 1.0 + direction, 1
+            height = heights[0]
+            for i in range(60):
+                if height >= z:
+                    break
+                z += direction
+                if skip and z > 1.81:
+                    continue
+                samples += 1
+                height = heights[(i + 1) % len(heights)]
+            return z, samples
+
+        for direction in (-0.02, 0.02):
+            for heights in product((0.0, 0.9, 1.0, 1.8), repeat=4):
+                ref, reads = march(direction, heights, False)
+                actual, reduced = march(direction, heights, True)
+                self.assertEqual(ref, actual)
+                self.assertLessEqual(reduced, reads)
+        self.assertLess(march(0.02, [0.0], True)[1], 61)
+
     def test_ceiling(self):
         for start, step in product((0, 383, 384, 385, 450), (-5, -1, 0, 1, 5)):
             original, fast = [], []

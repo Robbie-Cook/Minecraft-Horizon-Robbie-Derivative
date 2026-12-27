@@ -57,6 +57,7 @@ def package(src, folder, platform):
         "shaders/lib/Surface/Parallax.glsl": (SOURCE / "Parallax.glsl").read_bytes(),
         "shaders/lib/Surface/ScreenSpaceReflections.glsl":
             (SOURCE / "ScreenSpaceReflections.glsl").read_bytes(),
+        "shaders/program/Gbuffers/Water.frag": (SOURCE / "Water.frag").read_bytes(),
         SETTINGS: settings(src.read(SETTINGS)),
         PROPS: properties(src.read(PROPS), horizon),
     }
@@ -68,6 +69,7 @@ Independent modification of Derivative Shader 26.5 by Skeeder461 and contributor
 Upstream https://www.curseforge.com/minecraft/shaders/derivative-remastered/files/10283166
 Modified 2026-12-27. Storybook fog, early exits, preset and material defaults.
 Includes parallax shadow early exit and reflection hit reuse.
+Rising water parallax rays skip noise samples above the maximum wave height.
 The Horizon variant also bypasses terrain tessellation and sets fallback snow outputs.
 GPL version 3. See license.txt. No warranty. Retain the included third-party notices,
 including shaders/lib/Upscale/NIS_NOTICE.txt and shaders/lib/Post/ACES.glsl.

@@ -8,12 +8,12 @@ Filmed in Horizon at 1080p with vanilla textures using the Storybook development
 
 A standalone shader fork of [Derivative 26.5 by Skeeder461 and contributors](https://www.curseforge.com/minecraft/shaders/derivative-remastered/files/10283166). The Storybook preset combines low-lying mist and soft distance haze with the original water rendering.
 
-## Download 0.1.1
+## Download 0.1.2
 
 | Your game | Ready-to-install shader | Status |
 | --- | --- | --- |
-| Horizon Rust | [Download Horizon ZIP](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.1/Horizon-Atmosphere-0.1.1-Horizon.zip) | Native terrain path |
-| Minecraft Java Edition with [Iris](https://www.irisshaders.dev/download/) | [Download Iris ZIP](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.1/Horizon-Atmosphere-0.1.1-Iris.zip) | Java archive verified, in-game test pending |
+| Horizon Rust | [Download Horizon ZIP](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.2/Minecraft-Horizon-Robbie-Derivative-0.1.2-Horizon.zip) | Native terrain path |
+| Minecraft Java Edition with [Iris](https://www.irisshaders.dev/download/) | [Download Iris ZIP](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.2/Minecraft-Horizon-Robbie-Derivative-0.1.2-Iris.zip) | Java archive verified, in-game test pending |
 
 Each ZIP is complete. No Python, separate Derivative download or additional preset file is required. Use the shader ZIP for your platform. GitHub's automatic source archives are for development.
 
@@ -23,7 +23,7 @@ Each ZIP is complete. No Python, separate Derivative download or additional pres
 
 Storybook targets 128× materials. For other resource packs, match the texture resolution option to your pack when using parallax. The same preset can look different across renderers and resource packs. Bedrock and OptiFine are unsupported.
 
-[Release notes](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/tag/v0.1.1) · [SHA-256 checksums](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.1/SHA256SUMS.txt) · [AI installer guide](AGENTS.md)
+[Release notes](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/tag/v0.1.2) · [SHA-256 checksums](https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/releases/download/v0.1.2/SHA256SUMS.txt) · [AI installer guide](AGENTS.md)
 
 ## Install with an AI assistant
 
@@ -31,9 +31,10 @@ Storybook targets 128× materials. For other resource packs, match the texture r
 
 ## Inside the fork
 
+* [Water parallax](storybook/Water.frag) skips noise reads once a rising ray is above the tallest possible wave. Each position update still runs in the original order.
 * Both editions stop [parallax shadow sampling](storybook/Parallax.glsl) above the maximum texture height. [Screen-space reflections](storybook/ScreenSpaceReflections.glsl) reuse the accepted hit for the first refinement step. The sample counts and quality settings stay the same.
 * Both editions use [Storybook fog](storybook/VolumetricFog.glsl). The fog march can stop once an ascending ray clears the integration ceiling. The lighting loop reuses the first density sample and avoids work in fully shadowed samples. High fog can skip the final two octaves where their maximum contribution cannot change the clamped result. The latter shortcut requires a single accessible mip level.
-* The [release builder](release.py) sets Storybook defaults, including normal and specular maps, parallax and 2,048-pixel shadows over 192 blocks. It retains the original water shaders and textures. The preset intentionally changes the atmosphere and material settings compared with stock Derivative.
+* The [release builder](release.py) sets Storybook defaults, including normal and specular maps, parallax and 2,048-pixel shadows over 192 blocks. It preserves the water textures and wave settings. The preset intentionally changes the atmosphere and material settings compared with stock Derivative.
 * Iris retains all six Overworld terrain tessellation stages. Horizon uses a [terrain vertex fallback](storybook/Terrain.vert) for the snow outputs.
 
 ## Development
