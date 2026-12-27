@@ -2,6 +2,18 @@
 
 A performance experiment for [Derivative Shader 26.5 by Skeeder461](https://www.curseforge.com/minecraft/shaders/derivative-remastered/files/10283166) on Horizon. This independent project builds a separate shader pack from your local ZIP. No game installation, account or network access is needed to build.
 
+[![Morning sunlight reflected in rippling water](media/preview.gif)](https://raw.githubusercontent.com/Robbie-Cook/Horizon-Atmosphere/main/media/horizon-atmosphere.mp4)
+
+**[Watch the 18-second demo](https://raw.githubusercontent.com/Robbie-Cook/Horizon-Atmosphere/main/media/horizon-atmosphere.mp4)** · [MP4 in this repo](media/horizon-atmosphere.mp4) · [AI installation guide](AGENTS.md)
+
+Captured in Horizon at 1080p, 30 fps with the Storybook Fog Efficient input, vanilla textures and the HUD hidden. The morning shoreline, daylight flight and sunset show the customized input's appearance. A stock build retains stock styling. The silent, fixed-clock recording demonstrates visuals only. Horizon loaded all 16 shader programs in this test.
+
+## Install with an AI assistant
+
+Give an assistant with access to your local files this prompt.
+
+> Install Horizon Atmosphere from https://github.com/Robbie-Cook/Horizon-Atmosphere using the repository's AGENTS.md. Build from my compatible Derivative 26.5 ZIP in a staging directory, preserve my preset and original files, and verify the new pack alongside the original. Ask which instance to use if unclear. Leave activation to me unless I request it. Report the checks and rollback steps.
+
 ## Build
 
 Download the linked 26.5 release. Use Python 3.10 or newer and pass the original ZIP as the first argument.
@@ -34,4 +46,4 @@ On an RTX 5080, 10,485,760 synthetic fragment comparisons matched per tested inp
 
 ## Licence and credits
 
-GPL-3.0-only. See [LICENSE](LICENSE). Modified on 2026-12-27. Based on Derivative Shader 26.5 by Skeeder461. All upstream notices remain in the local build. This repository distributes the builder and test source only. No game assets, shader archives or personal presets are included. Independent project, unaffiliated with Horizon or the upstream shader authors.
+GPL-3.0-only. See [LICENSE](LICENSE). Modified on 2026-12-27. Based on Derivative Shader 26.5 by Skeeder461. All upstream notices remain in the local build. This repository distributes the builder, tests, instructions and gameplay demonstration. No game assets, shader archives or personal presets are included. Independent project, unaffiliated with Horizon or the upstream shader authors.
