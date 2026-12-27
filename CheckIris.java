@@ -26,6 +26,10 @@ class CheckIris {
             if (standalone) {
                 edits.add("shaders/shaders.properties");
                 edits.add("shaders/Settings.glsl");
+                if (Files.readString(fs.getPath("/ATMOSPHERE.txt")).startsWith("Horizon Atmosphere 0.1.1 for Iris")) {
+                    edits.add("shaders/lib/Surface/Parallax.glsl");
+                    edits.add("shaders/lib/Surface/ScreenSpaceReflections.glsl");
+                }
                 String props = Files.readString(fs.getPath("/shaders/shaders.properties"));
                 if (!props.contains("profile.Storybook = ") || !props.contains("TESSELLATION_SHADERS"))
                     throw new Exception("Missing Storybook or Java terrain support");

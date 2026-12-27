@@ -1,11 +1,11 @@
-# Installing Horizon Atmosphere 0.1.0
+# Installing Horizon Atmosphere 0.1.1
 
 Use these instructions when installation is requested. Read local instructions for the target game first. Keep private files, game paths, logs, credentials and settings off public services.
 
 ## Choose the release
 
 1. Identify the intended launcher, instance and shaderpacks directory. Ask if multiple targets are plausible. Respect local locks, backups and staging requirements. Leave running clients and worlds open unless closing them was authorized.
-2. For Horizon Rust use [the Horizon ZIP](https://github.com/Robbie-Cook/Horizon-Atmosphere/releases/download/v0.1.0/Horizon-Atmosphere-0.1.0-Horizon.zip). For Minecraft Java Edition with Iris use [the Iris ZIP](https://github.com/Robbie-Cook/Horizon-Atmosphere/releases/download/v0.1.0/Horizon-Atmosphere-0.1.0-Iris.zip). Confirm the target has compatible Iris support. If missing, link [the official Iris installer](https://www.irisshaders.dev/download/) and explain the prerequisite. Do not substitute another edition.
+2. For Horizon Rust use [the Horizon ZIP](https://github.com/Robbie-Cook/Horizon-Atmosphere/releases/download/v0.1.1/Horizon-Atmosphere-0.1.1-Horizon.zip). For Minecraft Java Edition with Iris use [the Iris ZIP](https://github.com/Robbie-Cook/Horizon-Atmosphere/releases/download/v0.1.1/Horizon-Atmosphere-0.1.1-Iris.zip). Confirm the target has compatible Iris support. If missing, link [the official Iris installer](https://www.irisshaders.dev/download/) and explain the prerequisite. Do not substitute another edition.
 3. Download the matching file to fresh staging. The shader ZIP is complete. Leave it zipped. The GitHub source archive, Python builder, original Derivative ZIP and old preset files are unnecessary for release installs.
 
 ## Verify and install
@@ -13,8 +13,8 @@ Use these instructions when installation is requested. Read local instructions f
 Compare the downloaded file's SHA-256 with the corresponding entry below. Stop on mismatch. Use Get-FileHash on Windows or shasum -a 256 on macOS and Linux.
 
 ~~~text
-747909da93858adde16e6f4b66fd680b8bdd3cc7151912373c621bd35de6875e  Horizon-Atmosphere-0.1.0-Horizon.zip
-2941168250ac29f4354a63c62dacd8ca029328cc6b5ceb677dc9e317b5e65693  Horizon-Atmosphere-0.1.0-Iris.zip
+47864c8c1a3e9b1f27cff2dad5c4ab0cabca19f4e25e85dda2b2ea004b00cff7  Horizon-Atmosphere-0.1.1-Horizon.zip
+c8c36fd8ac3f9e85f601fb65b095a55c6503ec721e4064e8c88d227921081251  Horizon-Atmosphere-0.1.1-Iris.zip
 ~~~
 
 Inspect the archive for shaders/shaders.properties, shaders/Settings.glsl, license.txt and ATMOSPHERE.txt. Confirm the platform in ATMOSPHERE.txt. Use the approved instance workflow for installation. Record the existing selection. Copy the new file alongside the old packs using exclusive creation. If a ZIP or matching .zip.txt already exists, choose a fresh basename or reuse a verified identical copy with the user's consent. Preserve every existing preset, pack and graphics setting.

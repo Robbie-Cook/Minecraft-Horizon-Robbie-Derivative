@@ -8,6 +8,37 @@ from build import build, transform
 
 
 class Regression(unittest.TestCase):
+    def test_parallax_shadow_bound(self):
+        # Equality can still cast a shadow. Only stop strictly above 1.
+        for start, step, heights in product(
+                (0.0, 0.5, 1.0), (0.0, 0.125, 0.5),
+                product((0.0, 0.5, 1.0), repeat=4)):
+            samples = [(start + i * step, h) for i, h in enumerate(heights)]
+            shadow = any(z <= h for z, h in samples)
+            for z, h in samples:
+                if z > 1.0 or z <= h:
+                    break
+            self.assertEqual(shadow, z <= h)
+
+    def test_refinement_reuses_first_hit(self):
+        for steps, x, direction in product((0, 1, 2, 6, 12), (0, 1, 4, 8, 9), (-1, 1)):
+            def refine(reuse):
+                pos, delta, reads = x, direction, 0
+                for i in range(steps):
+                    if not 0 <= pos <= 8:
+                        break
+                    delta *= 0.5
+                    if reuse and i == 0:
+                        hit = True
+                    else:
+                        reads += 1
+                        hit = pos <= x  # The initial position is an accepted hit.
+                    pos += -delta if hit else delta
+                return pos, reads
+
+            ref, reads = refine(False)
+            self.assertEqual(refine(True), (ref, max(0, reads - 1)))
+
     def test_ceiling(self):
         for start, step in product((0, 383, 384, 385, 450), (-5, -1, 0, 1, 5)):
             original, fast = [], []

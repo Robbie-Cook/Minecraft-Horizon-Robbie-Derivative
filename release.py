@@ -7,7 +7,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from build import FOG
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "storybook"
 TERRAIN = "shaders/program/Gbuffers/Terrain.vert"
@@ -54,6 +54,9 @@ def package(src, folder, platform):
     target = folder / f"Horizon-Atmosphere-{VERSION}-{platform}.zip"
     overrides = {
         FOG: (SOURCE / "VolumetricFog.glsl").read_bytes(),
+        "shaders/lib/Surface/Parallax.glsl": (SOURCE / "Parallax.glsl").read_bytes(),
+        "shaders/lib/Surface/ScreenSpaceReflections.glsl":
+            (SOURCE / "ScreenSpaceReflections.glsl").read_bytes(),
         SETTINGS: settings(src.read(SETTINGS)),
         PROPS: properties(src.read(PROPS), horizon),
     }
@@ -64,6 +67,7 @@ def package(src, folder, platform):
 Independent modification of Derivative Shader 26.5 by Skeeder461 and contributors.
 Upstream https://www.curseforge.com/minecraft/shaders/derivative-remastered/files/10283166
 Modified 2026-12-27. Storybook fog, early exits, preset and material defaults.
+Includes parallax shadow early exit and reflection hit reuse.
 The Horizon variant also bypasses terrain tessellation and sets fallback snow outputs.
 GPL version 3. See license.txt. No warranty. Retain the included third-party notices,
 including shaders/lib/Upscale/NIS_NOTICE.txt and shaders/lib/Post/ACES.glsl.
