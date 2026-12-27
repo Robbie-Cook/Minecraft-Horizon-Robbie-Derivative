@@ -1,0 +1,4 @@
+upstream/** -text
+storybook/** text eol=lf
+*.py text eol=lf
+*.java text eol=lf

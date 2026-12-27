@@ -19,12 +19,22 @@ class CheckIris {
              var result = new ZipFile(args[1]);
              var fs = FileSystems.newFileSystem(Path.of(args[1]), Map.of())) {
             var entries = names(source);
-            if (!entries.equals(names(result))) throw new Exception("Different archive layout");
+            var actual = names(result);
+            boolean standalone = actual.remove("ATMOSPHERE.txt");
+            if (!entries.equals(actual)) throw new Exception("Different archive layout");
+            var edits = new HashSet<>(Set.of(fog));
+            if (standalone) {
+                edits.add("shaders/shaders.properties");
+                edits.add("shaders/Settings.glsl");
+                String props = Files.readString(fs.getPath("/shaders/shaders.properties"));
+                if (!props.contains("profile.Storybook = ") || !props.contains("TESSELLATION_SHADERS"))
+                    throw new Exception("Missing Storybook or Java terrain support");
+            }
             for (var entry : entries) {
                 if (entry.endsWith("/")) continue;
                 try (var input = source.getInputStream(source.getEntry(entry))) {
                     boolean changed = !Arrays.equals(input.readAllBytes(), Files.readAllBytes(fs.getPath("/" + entry)));
-                    if (changed != entry.equals(fog)) throw new Exception("Unexpected change status for " + entry);
+                    if (changed != edits.contains(entry)) throw new Exception("Unexpected change status for " + entry);
                 }
             }
             for (var world : List.of("world0", "world1", "world-1")) {
@@ -37,7 +47,7 @@ class CheckIris {
                 throw new Exception("Missing fog exit");
             if (!Files.readString(fs.getPath("/shaders/shaders.properties")).contains("iris.features.required"))
                 throw new Exception("Missing Iris requirements");
-            System.out.println("Verified " + entries.size() + " ZIP entries and three dimension entry points.");
+            System.out.println("Verified " + names(result).size() + " ZIP entries and three dimension entry points.");
         }
     }
 }

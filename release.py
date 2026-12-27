@@ -1,0 +1,112 @@
+"""Build both source distributions. GPL-3.0-only, modified 2026-12-27."""
+import argparse
+import re
+from hashlib import sha256
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+from build import FOG
+
+VERSION = "0.1.0"
+HERE = Path(__file__).resolve().parent
+SOURCE = HERE / "storybook"
+TERRAIN = "shaders/program/Gbuffers/Terrain.vert"
+PROPS = "shaders/shaders.properties"
+SETTINGS = "shaders/Settings.glsl"
+TESS = {f"shaders/world0/gbuffers_terrain{s}.{ext}"
+        for s in ("", "_solid", "_cutout") for ext in ("tcs", "tes")}
+HEADER = "Horizon Atmosphere | modified 2026-12-27 | Storybook defaults"
+PROFILE = ("NORMAL_MAP SPECULAR_MAP POROSITY PARALLAX PARALLAX_SHADOW "
+           "TEXTURE_RESOLUTION=128 PARALLAX_SAMPLES=50 PARALLAX_DEPTH=0.25 "
+           "SUBSERFACE_SCATTERING_STRENTGH=1.5 REFLECTION_FILTER RAIN_SPLASH_EFFECT "
+           "FORCE_WET_EFFECT !DOF_ENABLED !MOTION_BLUR !BLOOMY_FOG")
+
+
+def settings(data):
+    text = data.decode().replace("\r", "")
+    for token in PROFILE.split():
+        key, _, value = token.lstrip("!").partition("=")
+        pattern = rf"^(?://)?#define {key}\b" + (r"[ \t]+[\d.]+" if value else "")
+        line = ("//" if token.startswith("!") else "") + "#define " + key
+        text, count = re.subn(pattern, line + (" " + value if value else ""), text, flags=re.M)
+        if count != 1:
+            raise ValueError(key)
+    return ("// " + HEADER + "\n" + text).encode()
+
+
+def properties(data, horizon):
+    text = data.decode().replace("\r", "")
+    # A blank line breaks the upstream Reflections menu continuation.
+    text = re.sub(r"(RAYTRACE_REFINEMENT \\\n)\n(?=\s*SPECULAR_TAIL_CLAMP)", r"\1", text)
+    if "RAYTRACE_REFINEMENT \\\n\n" in text:
+        raise ValueError("Broken reflection menu")
+    if horizon:
+        text = text.replace(" TESSELLATION_SHADERS", "")
+        text = re.sub(r"^iext\.tessellation\.gbuffers_terrain.*\n", "", text, flags=re.M)
+    default = next(line for line in text.splitlines() if line.startswith("profile.Default "))
+    options = [x for x in default.split()[2:] if x not in ("DOF_ENABLED", "EMISSIVE_SELECT_OUTLINE")]
+    profile = "profile.Storybook = " + " ".join(dict.fromkeys(options)) + " " + PROFILE
+    return ("# " + HEADER + "\n" + profile + "\n" + text).encode()
+
+
+def package(src, folder, platform):
+    horizon = platform == "Horizon"
+    target = folder / f"Horizon-Atmosphere-{VERSION}-{platform}.zip"
+    overrides = {
+        FOG: (SOURCE / "VolumetricFog.glsl").read_bytes(),
+        SETTINGS: settings(src.read(SETTINGS)),
+        PROPS: properties(src.read(PROPS), horizon),
+    }
+    if horizon:
+        overrides[TERRAIN] = (SOURCE / "Terrain.vert").read_bytes()
+    entries = [n for n in src.namelist() if not (horizon and n in TESS)]
+    notice = f"""Horizon Atmosphere {VERSION} for {platform}
+Independent modification of Derivative Shader 26.5 by Skeeder461 and contributors.
+Upstream https://www.curseforge.com/minecraft/shaders/derivative-remastered/files/10283166
+Modified 2026-12-27. Storybook fog, early exits, preset and material defaults.
+The Horizon variant also bypasses terrain tessellation and sets fallback snow outputs.
+GPL version 3. See license.txt. No warranty. Retain the included third-party notices,
+including shaders/lib/Upscale/NIS_NOTICE.txt and shaders/lib/Post/ACES.glsl.
+Editable shader sources are inside shaders/. Build scripts and source changes at
+https://github.com/Robbie-Cook/Horizon-Atmosphere/tree/v{VERSION}
+"""
+    with ZipFile(target, "x") as dst:
+        for name in entries + ["ATMOSPHERE.txt"]:
+            info = ZipInfo(name, (2026, 12, 27, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = (0o40755 << 16 | 16) if name.endswith("/") else 0o100644 << 16
+            data = notice.encode() if name == "ATMOSPHERE.txt" else (
+                overrides[name] if name in overrides else src.read(name))
+            dst.writestr(info, data, compress_type=ZIP_DEFLATED)
+    with ZipFile(target) as result:
+        if result.testzip() or result.namelist() != entries + ["ATMOSPHERE.txt"]:
+            raise ValueError("Invalid ZIP layout")
+        changed = {n for n in entries if src.read(n) != result.read(n)}
+        if changed != set(overrides):
+            raise ValueError(changed)
+    return target
+
+
+class Upstream:
+    """Preserve archive order and empty directories when building from Git."""
+    def namelist(self):
+        return (HERE / "upstream-files.txt").read_text().splitlines()
+
+    def read(self, name):
+        if name.endswith("/"):
+            return b""
+        root = (HERE / "upstream").resolve()
+        path = (root / name).resolve()
+        if not path.is_relative_to(root):
+            raise ValueError("Invalid upstream path")
+        return path.read_bytes()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path, nargs="?", default=Path("dist"))
+    args = parser.parse_args()
+    args.folder.mkdir(parents=True, exist_ok=True)
+    for platform in ("Horizon", "Iris"):
+        path = package(Upstream(), args.folder, platform)
+        print(sha256(path.read_bytes()).hexdigest(), "", path.name)
