@@ -1,6 +1,6 @@
 # Horizon Atmosphere
 
-A performance experiment for [Derivative Shader 26.5 by Skeeder461](https://www.curseforge.com/minecraft/shaders/derivative-remastered/files/10283166) on Horizon. This independent project builds a separate shader pack from your local ZIP. No game installation, account or network access is needed to build.
+A performance experiment for [Derivative Shader 26.5 by Skeeder461](https://www.curseforge.com/minecraft/shaders/derivative-remastered/files/10283166) on [Minecraft Java Edition with Iris](#minecraft-java-edition-with-iris) and [Horizon](#horizon-build-default). This independent project builds a separate shader pack from your local ZIP. No game installation, account or network access is needed to build.
 
 [![Morning sunlight reflected in rippling water](media/preview.gif)](https://raw.githubusercontent.com/Robbie-Cook/Horizon-Atmosphere/main/media/horizon-atmosphere.mp4)
 
@@ -12,9 +12,30 @@ Captured in Horizon at 1080p, 30 fps with the Storybook Fog Efficient input, van
 
 Give an assistant with access to your local files this prompt.
 
-> Install Horizon Atmosphere from https://github.com/Robbie-Cook/Horizon-Atmosphere using the repository's AGENTS.md. Build from my compatible Derivative 26.5 ZIP in a staging directory, preserve my preset and original files, and verify the new pack alongside the original. Ask which instance to use if unclear. Leave activation to me unless I request it. Report the checks and rollback steps.
+> Install Horizon Atmosphere from https://github.com/Robbie-Cook/Horizon-Atmosphere using the repository's AGENTS.md. Choose the build target for my launcher and instance. Build from my compatible Derivative 26.5 ZIP in a staging directory, preserve my preset and original files, and verify the new pack alongside the original. Ask which instance to use if unclear. Leave activation to me unless I request it. Report the checks and rollback steps.
 
-## Build
+## Minecraft Java Edition with Iris
+
+Use [Iris](https://www.irisshaders.dev/download/) and a Minecraft version supported by both Iris and [Derivative 26.5](https://www.curseforge.com/minecraft/shaders/derivative-remastered/files/10283166). No Horizon installation is required. Bedrock and OptiFine are outside the supported targets.
+
+1. Download the original 26.5 ZIP from the linked release. Leave it zipped. Use Python 3.10+ in this repository's root.
+2. Run the command below with your ZIP filename. Java mode checks the entire official archive and rejects repacks and Horizon-specific edits.
+3. Open the shader pack folder from the intended Iris profile. Copy **Horizon-Atmosphere-Iris.zip** there. For launchers with separate instances, use the active instance's folder.
+4. If the original has a saved preset, copy its adjacent settings file to **Horizon-Atmosphere-Iris.zip.txt**. Keep the original files. Select the new pack in Iris and apply. Reselect the original to revert.
+
+~~~sh
+python build.py --target java "4lDerivative_26.5.zip"
+~~~
+
+Java keeps stock Derivative water, atmosphere and quality settings. Only the fog loop exit described below is added. The additional Storybook shortcut and the look in the video are Horizon-specific. The pack requires custom images, compute shaders and tessellation.
+
+Java 25 read all 437 archive entries and checked the Overworld, Nether and End composite entry points. The isolated GPU comparison matched stock. **In-game Iris loading and FPS remain unverified.** To repeat the archive check with a JDK 17+ installed, run the following from the repository root.
+
+~~~sh
+java CheckIris.java "4lDerivative_26.5.zip" Horizon-Atmosphere-Iris.zip
+~~~
+
+## Horizon build (default)
 
 Download the linked 26.5 release. Use Python 3.10 or newer and pass the original ZIP as the first argument.
 

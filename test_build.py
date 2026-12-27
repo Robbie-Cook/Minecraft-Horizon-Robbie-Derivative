@@ -36,6 +36,20 @@ class Regression(unittest.TestCase):
         with self.assertRaises(ValueError):
             transform(b"unrecognized")
 
+    def test_java_rejects_repacked_input(self):
+        with TemporaryDirectory() as folder:
+            src = Path(folder) / "repacked.zip"
+            dst = Path(folder) / "output.zip"
+            with ZipFile(src, "w") as pack:
+                pack.writestr("license.txt", b"")
+            with self.assertRaisesRegex(ValueError, "official Derivative"):
+                build(src, dst, "java")
+            self.assertFalse(dst.exists())
+
+    def test_reject_unknown_target(self):
+        with self.assertRaisesRegex(ValueError, "Unknown target"):
+            build(Path("source.zip"), Path("output.zip"), "unknown")
+
     def test_reject_incomplete_pack(self):
         with TemporaryDirectory() as folder:
             src = Path(folder) / "input.zip"
