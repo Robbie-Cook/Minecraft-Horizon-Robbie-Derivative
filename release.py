@@ -7,7 +7,8 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from build import FOG
 
-VERSION = "0.1.5"
+VERSION = "0.1.6-dev"
+SOURCE_REF = "main" if VERSION.endswith("-dev") else f"v{VERSION}"
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "storybook"
 TERRAIN = "shaders/program/Gbuffers/Terrain.vert"
@@ -62,6 +63,17 @@ LIGHTING = tuple(f"shaders/program/Gbuffers/{name}.frag"
                  for name in ("Block", "Entities", "Hand"))
 
 
+HORIZON_OVERRIDES = {
+    "shaders/program/Post/Temporal.frag": "Temporal.frag",
+    "shaders/program/Gbuffers/EntitiesTranslucent.frag": "EntitiesTranslucent.frag",
+    TERRAIN: "Terrain.vert",
+    "shaders/program/Post/Grade.glsl": "Grade.glsl",
+    "shaders/block.properties": "block.properties",
+    "shaders/lib/Lighting/BlockLighting.glsl": "BlockLighting.glsl",
+    "shaders/world0/deferred5.fsh": "OverworldLighting.frag",
+}
+
+
 def horizon_lighting(data):
     # Deferred lighting reads alpha as parallax occlusion even on non-parallax surfaces.
     declaration = b"out vec3 colortex7Out;"
@@ -87,11 +99,14 @@ def package(src, folder, platform):
     if horizon:
         for name in LIGHTING:
             overrides[name] = horizon_lighting(src.read(name))
-        overrides["shaders/program/Post/Temporal.frag"] = (SOURCE / "Temporal.frag").read_bytes()
-        overrides["shaders/program/Gbuffers/EntitiesTranslucent.frag"] = (
-            SOURCE / "EntitiesTranslucent.frag").read_bytes()
-        overrides[TERRAIN] = (SOURCE / "Terrain.vert").read_bytes()
+        for name, overlay in HORIZON_OVERRIDES.items():
+            overrides[name] = (SOURCE / overlay).read_bytes()
     entries = [n for n in src.namelist() if not (horizon and n in TESS)]
+    horizon_fixes = (
+        "Horizon floors automatic exposure in the Nether, improves iron and coal contrast\n"
+        "under warm block light, and renders fire and lit campfires in the cutout layer.\n"
+        if horizon else ""
+    )
     notice = f"""Minecraft Horizon Robbie Derivative {VERSION} for {platform}
 Independent modification of Derivative Shader 26.5 by Skeeder461 and contributors.
 Upstream https://www.curseforge.com/minecraft/shaders/derivative-remastered/files/10283166
@@ -102,10 +117,10 @@ The Horizon variant also bypasses terrain tessellation and sets fallback snow ou
 It clears false parallax shadows on entities, block entities and held items.
 Horizon also rejects stale hand history at moving item edges with default TAA.
 Horizon writes third-person player skin colours and normals before deferred lighting.
-GPL version 3. See license.txt. No warranty. Retain the included third-party notices,
+{horizon_fixes}GPL version 3. See license.txt. No warranty. Retain the included third-party notices,
 including shaders/lib/Upscale/NIS_NOTICE.txt and shaders/lib/Post/ACES.glsl.
 Editable shader sources are inside shaders/. Build scripts and source changes at
-https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/tree/v{VERSION}
+https://github.com/Robbie-Cook/Minecraft-Horizon-Robbie-Derivative/tree/{SOURCE_REF}
 """
     with ZipFile(target, "x") as dst:
         for name in entries + ["ATMOSPHERE.txt"]:

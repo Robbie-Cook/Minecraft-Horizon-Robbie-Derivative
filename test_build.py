@@ -1,4 +1,5 @@
 """CPU invariants for Minecraft Horizon Robbie Derivative. Run with python test_build.py."""
+import re
 import unittest
 from itertools import product
 from pathlib import Path
@@ -8,6 +9,53 @@ from build import build, transform
 
 
 class Regression(unittest.TestCase):
+    def test_horizon_exposure_and_ore_packaging(self):
+        from release import SOURCE, Upstream, package
+        files = {
+            "shaders/program/Post/Grade.glsl": "Grade.glsl",
+            "shaders/block.properties": "block.properties",
+            "shaders/lib/Lighting/BlockLighting.glsl": "BlockLighting.glsl",
+            "shaders/world0/deferred5.fsh": "OverworldLighting.frag",
+        }
+        source = Upstream()
+        with TemporaryDirectory() as folder:
+            with ZipFile(package(source, Path(folder), "Horizon")) as horizon, \
+                    ZipFile(package(source, Path(folder), "Iris")) as iris:
+                for member, overlay in files.items():
+                    with self.subTest(member=member):
+                        self.assertEqual(horizon.read(member), (SOURCE / overlay).read_bytes())
+                        self.assertEqual(iris.read(member), source.read(member))
+                        self.assertNotEqual(horizon.read(member), iris.read(member))
+                def shader(member):
+                    data = horizon.read(member).decode()
+                    data = re.sub(r"/\*.*?\*/|//[^\n]*", "", data, flags=re.S)
+                    return " ".join(data.split())
+
+                grade = shader("shaders/program/Post/Grade.glsl")
+                self.assertIn("#if defined IS_NETHER && defined AUTO_EXPOSURE "
+                              "return max(exposure, 1.0); #else return exposure; #endif", grade)
+                self.assertIn("color *= GradeExposure()", grade)
+                self.assertIn("float exposure = GradeExposure()", grade)
+                props = horizon.read("shaders/block.properties").decode().replace("\r", "")
+                props = re.sub(r"\\\n\s*", " ", props)
+                registrations = dict(line.split("=", 1) for line in props.splitlines()
+                                     if line.startswith(("layer.cutout =", "block.1005", "block.10060 =")))
+                registrations = {key.strip(): set(value.split()) for key, value in registrations.items()}
+                self.assertTrue({"fire", "campfire:lit=true"} <= registrations["layer.cutout"])
+                self.assertEqual(registrations["block.10059"], {"iron_ore", "deepslate_iron_ore"})
+                self.assertEqual(registrations["block.10060"], {"coal_ore", "deepslate_coal_ore"})
+                self.assertFalse((registrations["block.10059"] | registrations["block.10060"])
+                                 & registrations["block.10057"])
+                lighting = shader("shaders/lib/Lighting/BlockLighting.glsl")
+                self.assertIn("#ifdef EMISSIVE_ORES if (materialID == 57 || materialID == 59)", lighting)
+                overworld = shader("shaders/world0/deferred5.fsh")
+                for rule in ("if (materialID == 59 || materialID == 60)",
+                             "(1.0 - smoothstep(0.015, 0.32, mcLightmap.g))",
+                             "smoothstep(0.03, 0.48, gbuffer7.r)",
+                             "mix(sceneData, rust, iron * oreWeight)",
+                             "mix(sceneData, charcoal, coal * oreWeight)"):
+                    self.assertIn(rule, overworld)
+
     def test_player_skin_buffers(self):
         from release import PROPS, Upstream, package
         source = Upstream()

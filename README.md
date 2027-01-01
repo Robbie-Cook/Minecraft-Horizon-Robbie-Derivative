@@ -41,6 +41,10 @@ Storybook targets 128× materials. For other resource packs, match the texture r
 * The [release builder](release.py) sets Storybook defaults, including normal and specular maps, parallax and 2,048-pixel shadows over 192 blocks. It preserves the water textures and wave settings. The preset intentionally changes the atmosphere and material settings compared with stock Derivative.
 * Iris retains all six Overworld terrain tessellation stages. Horizon uses a [terrain vertex fallback](storybook/Terrain.vert) for the snow outputs.
 
+### Horizon fixes in development
+
+The Horizon development build floors automatic exposure in the Nether to keep terrain visible. It adjusts iron and coal contrast under warm block lighting and corrects the cutout rendering of fire and lit campfires. Build the development ZIP from source to use these fixes.
+
 ## Development
 
 Clone or download the full source tree. With Python 3.10+ in the project root, run the following offline. Use a fresh destination each time.
@@ -56,7 +60,7 @@ The earlier build.py workflow remains available for users who want the conservat
 
 ~~~sh
 python build.py --target java "4lDerivative_26.5.zip" patched.zip
-java CheckIris.java "4lDerivative_26.5.zip" dist/Minecraft-Horizon-Robbie-Derivative-0.1.5-Iris.zip
+java CheckIris.java "4lDerivative_26.5.zip" dist/Minecraft-Horizon-Robbie-Derivative-0.1.6-dev-Iris.zip
 ~~~
 
 The optional Java check requires JDK 17+ and compares the original 26.5 ZIP to the Iris release. It checks archive structure, changed files and shader entry points. It does not launch Minecraft.
@@ -67,7 +71,7 @@ The optional OpenGL 4.3 harness compares High fog density and sunlight against a
 
 ~~~sh
 python -m pip install moderngl numpy Pillow
-python gpu_test.py reference.zip dist/Minecraft-Horizon-Robbie-Derivative-0.1.5-Horizon.zip
+python gpu_test.py reference.zip dist/Minecraft-Horizon-Robbie-Derivative-0.1.6-dev-Horizon.zip
 ~~~
 
 In the original RTX 5080 experiment, the single-level 60-height case went from 0.0208 to 0.0190 ms. Its mipmapped counterpart went from 0.0210 to 0.0222 ms. These synthetic timings do not establish a full-frame speedup. The release fog matched the earlier optimized Storybook build across 10,485,760 synthetic fragment comparisons.
